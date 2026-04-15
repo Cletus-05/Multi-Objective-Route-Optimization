@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  # ── FastAPI Backend ──────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: moro-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GTFS_DIR=/app/data/gtfs
+      - CACHE_DIR=/app/data/cache
+      - LOG_LEVEL=info
+    volumes:
+      - ./backend/data:/app/data        # persist graph cache + GTFS data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  # ── React Frontend ───────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: moro-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  moro-cache:

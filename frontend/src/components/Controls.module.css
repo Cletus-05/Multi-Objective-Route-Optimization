@@ -1,0 +1,273 @@
+.controls {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionLabel {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.sectionIcon { color: var(--accent-cyan); }
+
+/* ─── Mode Toggle ─────────────────────────────────────────────── */
+.modeToggle {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-0);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+
+.modeBtn {
+  flex: 1;
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.02em;
+}
+
+.modeBtnActive {
+  background: var(--bg-3);
+  color: var(--text-primary);
+}
+
+/* ─── Location Inputs ─────────────────────────────────────────── */
+.locationInputs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+}
+
+.locationField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.locationPin {
+  font-size: 12px;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+}
+
+.locationDropdown {
+  flex: 1;
+  position: relative;
+}
+
+.locationBtn {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.locationBtn:hover { border-color: var(--border-active); color: var(--text-primary); }
+.locationBtnFilled { color: var(--text-primary); border-color: rgba(0, 212, 255, 0.25); }
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-md);
+  z-index: 500;
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.dropdownItem {
+  width: 100%;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--border);
+}
+
+.dropdownItem:last-child { border-bottom: none; }
+.dropdownItem:hover { background: var(--bg-3); }
+
+.dropdownCoords {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.swapBtn {
+  align-self: center;
+  margin-left: 22px;
+  width: 26px;
+  height: 20px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.swapBtn:hover { background: var(--bg-4); color: var(--accent-cyan); border-color: var(--border-active); }
+
+/* ─── Coordinate Inputs ───────────────────────────────────────── */
+.coordInputs { display: flex; flex-direction: column; gap: 6px; }
+
+.coordField { display: flex; flex-direction: column; gap: 3px; }
+
+.coordLabel {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.coordInput {
+  padding: 7px 10px;
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  transition: border-color var(--transition-fast);
+  outline: none;
+}
+
+.coordInput:focus { border-color: var(--accent-cyan); }
+.coordInput::placeholder { color: var(--text-muted); }
+
+/* ─── Preference Grid ─────────────────────────────────────────── */
+.preferenceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.prefCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 10px;
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  gap: 1px;
+  text-align: left;
+}
+
+.prefCard:hover {
+  border-color: color-mix(in srgb, var(--pref-color) 40%, transparent);
+  background: var(--bg-2);
+}
+
+.prefCardActive {
+  border-color: var(--pref-color) !important;
+  background: color-mix(in srgb, var(--pref-color) 10%, transparent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pref-color) 20%, transparent);
+}
+
+.prefIcon { font-size: 13px; }
+.prefLabel { font-family: var(--font-mono); font-size: 10px; color: var(--text-primary); font-weight: 700; }
+.prefDesc { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); }
+
+/* ─── Search Button ───────────────────────────────────────────── */
+.searchBtn {
+  padding: 11px 16px;
+  background: var(--bg-3);
+  border: 1px solid var(--accent-cyan);
+  border-radius: var(--radius-sm);
+  color: var(--accent-cyan);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  width: 100%;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.searchBtn:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.12);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+}
+
+.searchBtnDisabled {
+  border-color: var(--border) !important;
+  color: var(--text-muted) !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+.searchBtnLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--bg-4);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.serverWarning {
+  font-size: 10px;
+  color: var(--accent-amber);
+  text-align: center;
+}

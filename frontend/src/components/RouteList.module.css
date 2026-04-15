@@ -1,0 +1,42 @@
+.routeList {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; /* critical: allows flex child to shrink below content size */
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.headerLabel {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.headerCount {
+  font-size: 10px;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.cards {
+  flex: 1;
+  min-height: 0; /* critical: allows overflow-y: auto to actually work */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-4) transparent;
+}

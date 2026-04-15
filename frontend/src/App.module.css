@@ -1,0 +1,250 @@
+/* ─── App Layout ──────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-0);
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent-cyan) 50%, transparent 100%);
+  opacity: 0.08;
+  z-index: 9999;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* ─── Left Sidebar ────────────────────────────────────────────── */
+.sidebar {
+  width: 340px;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-1);
+  border-right: 1px solid var(--border);
+  overflow: hidden; /* keeps sidebar bounded */
+  /* Children handle their own overflow */
+}
+
+.resultsSection {
+  flex: 1;
+  min-height: 0; /* critical: lets flex children establish a scroll boundary */
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-4) transparent;
+}
+
+/* ─── Map ─────────────────────────────────────────────────────── */
+.mapArea {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Metrics Panel ───────────────────────────────────────────── */
+.metricsPanel {
+  width: 300px;
+  min-width: 300px;
+  background: var(--bg-1);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  animation: slide-in-left 0.3s ease;
+}
+
+/* ─── Loading State ───────────────────────────────────────────── */
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 20px;
+  color: var(--text-secondary);
+}
+
+.loadingSpinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--bg-4);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loadingText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-cyan);
+  text-align: center;
+  letter-spacing: 0.02em;
+  min-height: 1.4em;
+}
+
+.loadingDots {
+  display: flex;
+  gap: 5px;
+}
+
+.loadingDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Error State ─────────────────────────────────────────────── */
+.errorState {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 20px;
+  margin: 12px;
+  background: rgba(255, 68, 102, 0.08);
+  border: 1px solid rgba(255, 68, 102, 0.25);
+  border-radius: var(--radius-md);
+}
+
+.errorIcon {
+  color: var(--accent-red);
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.errorText {
+  font-size: 11px;
+  color: var(--accent-red);
+  line-height: 1.5;
+}
+
+/* ─── Computation Badge ───────────────────────────────────────── */
+.computationBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--bg-0);
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--accent-green);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badgeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  animation: pulse-dot 2s ease infinite;
+}
+
+/* ─── Additional classes ──────────────────────────────────────── */
+.loadingRing {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--bg-4);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.errorTitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-red);
+  margin-bottom: 3px;
+}
+
+.emptyHint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 20px;
+  margin: 12px;
+  background: var(--bg-0);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.emptyHintIcon {
+  color: var(--accent-cyan);
+  opacity: 0.4;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Demo Banner ─────────────────────────────────────────────── */
+.demoBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 20px;
+  background: rgba(255, 184, 0, 0.08);
+  border-bottom: 1px solid rgba(255, 184, 0, 0.25);
+  font-size: 11px;
+  color: var(--accent-amber);
+  flex-shrink: 0;
+  z-index: 50;
+}
+
+.demoBannerIcon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* ─── View toggle button ──────────────────────────────────────── */
+.badgeLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewToggle {
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.04em;
+  margin-left: auto;
+}
+
+.viewToggle:hover {
+  border-color: var(--border-active);
+  color: var(--accent-cyan);
+}
+
+.viewToggleActive {
+  border-color: var(--accent-cyan) !important;
+  color: var(--accent-cyan) !important;
+  background: rgba(0, 212, 255, 0.08) !important;
+}

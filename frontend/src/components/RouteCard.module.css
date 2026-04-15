@@ -1,0 +1,115 @@
+.card {
+  position: relative;
+  padding: 10px 12px 10px 14px;
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  overflow: hidden;
+  animation: fade-in-up 0.35s ease forwards;
+  opacity: 0;
+}
+
+.card:hover { border-color: var(--border-active); background: var(--bg-2); }
+
+.cardSelected {
+  border-color: var(--route-color) !important;
+  background: color-mix(in srgb, var(--route-color) 8%, var(--bg-0)) !important;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--route-color) 20%, transparent),
+              inset 0 0 20px color-mix(in srgb, var(--route-color) 5%, transparent);
+}
+
+.cardHovered { border-color: var(--border-active); background: var(--bg-2); }
+
+.cardDimmed { opacity: 0.35; }
+
+.accentBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--route-color);
+  border-radius: 2px 0 0 2px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.routeId {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.routeLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  font-weight: 700;
+  flex: 1;
+}
+
+.selectedBadge {
+  font-size: 8px;
+  padding: 2px 6px;
+  background: var(--route-color);
+  color: #000;
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.metricsRow {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.chip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px;
+  background: var(--bg-2);
+  border-radius: var(--radius-sm);
+  gap: 1px;
+}
+
+.chipIcon { font-size: 9px; }
+.chipValue { font-size: 10px; font-weight: 700; color: var(--chip-color); font-family: var(--font-display); }
+.chipLabel { font-size: 8px; color: var(--text-muted); letter-spacing: 0.05em; }
+
+.secondaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.badge {
+  font-size: 9px;
+  color: var(--text-muted);
+  background: var(--bg-2);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.paretoTag {
+  margin-top: 6px;
+  font-size: 8px;
+  color: var(--accent-amber);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
